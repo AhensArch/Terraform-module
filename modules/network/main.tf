@@ -58,6 +58,6 @@ resource "azurerm_private_dns_zone_virtual_network_link" "postgres" {
   name                  = "link-postgres-${var.prefix}"
   private_dns_zone_name = azurerm_private_dns_zone.postgres.name
   resource_group_name   = var.resource_group_name
-  private_dns_zone_id   = azurerm_private_dns_zone.postgres.id
+  #private_dns_zone_id   = azurerm_private_dns_zone.postgres.id
   virtual_network_id    = azurerm_virtual_network.this.id
 }
