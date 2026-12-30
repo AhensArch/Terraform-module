@@ -17,5 +17,3 @@ variable "db_admin_password" {
   type      = string
   sensitive = true
 }
-variable "subscription_id" { type = string }
-variable "tenant_id" { type = string }

@@ -13,10 +13,8 @@ terraform {
 
 provider "azurerm" {
   features {}
-  #resource_provider_registrations = "none"
-  skip_provider_registration = true
+  resource_provider_registrations = "none"
 }
-
 
 # Reference the pre-created Pluralsight Sandbox Resource Group
 data "azurerm_resource_group" "sandbox" {
