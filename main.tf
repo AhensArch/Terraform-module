@@ -13,8 +13,12 @@ terraform {
 
 provider "azurerm" {
   features {}
-  resource_provider_registrations = "none" # Prevents RBAC/provider registration errors on sandbox subscription
+  use_cli                         = false
+  subscription_id                 = var.subscription_id
+  tenant_id                       = var.tenant_id
+  resource_provider_registrations = "none"
 }
+
 
 # Reference the pre-created Pluralsight Sandbox Resource Group
 data "azurerm_resource_group" "sandbox" {
