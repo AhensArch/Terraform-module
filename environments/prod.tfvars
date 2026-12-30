@@ -1,0 +1,14 @@
+prefix                   = "fs-prod"
+location                 = "eastus"
+unique_suffix            = "2026prd"
+vnet_cidr                = "10.20.0.0/16"
+appgw_subnet_cidr        = "10.20.0.0/24"
+appsvc_subnet_cidr       = "10.20.1.0/24"
+aks_subnet_cidr          = "10.20.4.0/22"
+db_subnet_cidr           = "10.20.8.0/24"
+appsvc_sku_name          = "S1"
+appgw_capacity           = 1
+aks_node_count           = 2
+aks_vm_size              = "Standard_D2s_v5"
+db_sku_name              = "GP_Standard_D2s_v3"
+storage_replication_type = "LRS"
