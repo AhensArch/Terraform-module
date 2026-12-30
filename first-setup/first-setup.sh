@@ -45,6 +45,7 @@ echo "ARM_SUBSCRIPTION_ID: $SUBSCRIPTION_ID"
 echo "ARM_TENANT_ID: $TENANT_ID"
 echo "ARM_CLIENT_ID: $APP_ID"
 echo "ARM_ACCESS_TOKEN: $ACCESS_TOKEN"
+echo "ARM_CLIENT_SECRET: $ARM_CLIENT_SECRET"
 
 # 5. Push secrets to GitHub Repository
 echo "Uploading secrets to $GITHUB_REPO..."
@@ -54,7 +55,7 @@ gh secret set TFSTATE_STORAGE_ACCOUNT --body "$SA_TFSTATE" --repo "$GITHUB_REPO"
 gh secret set TFSTATE_ACCESS_KEY --body "$SA_KEY" --repo "$GITHUB_REPO"
 gh secret set ARM_SUBSCRIPTION_ID --body "$SUBSCRIPTION_ID" --repo "$GITHUB_REPO"
 gh secret set ARM_TENANT_ID --body "$TENANT_ID" --repo "$GITHUB_REPO"
-#gh secret set ARM_CLIENT_ID --body "$APP_ID" --repo "$GITHUB_REPO"
+gh secret set ARM_CLIENT_ID --body "$APP_ID" --repo "$GITHUB_REPO"
 gh secret set ARM_ACCESS_TOKEN --body "$ACCESS_TOKEN" --repo "$GITHUB_REPO"
 
 echo "Done! All sandbox-compatible secrets uploaded."
