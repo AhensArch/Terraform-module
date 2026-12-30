@@ -58,3 +58,10 @@ List the repository's configured GitHub secrets:
 ```sh
 gh secret list --repo $GITHUB_REPO
 ```
+
+## terraform fmt issue
+
+```sh
+terraform fmt -recursive
+terraform fmt -check -recursive
+```
