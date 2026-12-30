@@ -1,33 +1,54 @@
+# Azure Sandbox Terraform
+
+Terraform configuration for deploying sandbox infrastructure to Azure.
+
+## Project structure
+
+```text
 azure-sandbox-terraform/
 ├── .github/
 │   └── workflows/
-│       └── terraform.yml          # Branch-aware CI/CD using ARM_ACCESS_TOKEN
+│       └── terraform.yml       # Branch-aware CI/CD using ARM_ACCESS_TOKEN
 ├── modules/
-│   ├── network/                   # VNet, 4 segmented subnets, Private DNS Zone
-│   ├── app_gateway/               # Public IP + Application Gateway v2
-│   ├── app_service/               # App Service Plan (B1/S1) + Linux Web App
-│   ├── aks/                       # AKS Cluster (max 3 nodes)
-│   ├── database/                  # Private PostgreSQL Flexible Server
-│   └── storage/                   # Storage Account + Files Blob Container
+│   ├── network/                # VNet, four segmented subnets, Private DNS Zone
+│   ├── app_gateway/            # Public IP and Application Gateway v2
+│   ├── app_service/            # App Service Plan (B1/S1) and Linux Web App
+│   ├── aks/                    # AKS cluster (maximum three nodes)
+│   ├── database/               # Private PostgreSQL Flexible Server
+│   └── storage/                # Storage Account, Blob container, and Files share
 ├── environments/
-│   ├── dev.tfvars                 # Sandbox-compliant dev settings
-│   └── prod.tfvars                # Sandbox-compliant prod settings
-├── main.tf                        # Uses existing sandbox Resource Group
+│   ├── dev.tfvars              # Sandbox-compliant development settings
+│   └── prod.tfvars             # Sandbox-compliant production settings
+├── main.tf                     # Uses the existing sandbox Resource Group
 ├── variables.tf
 └── outputs.tf
+```
 
----
+## Prerequisites
 
+- Azure CLI
+- GitHub CLI
+- Terraform
+
+Sign in to Azure and GitHub:
+
+```sh
 az login
 gh auth login
+```
 
----
+## First-time setup
 
+Run the setup script and save its output to a log:
+
+```sh
 source first-setup.sh 2>&1 | tee first-setup.log
+```
 
----
+## GitHub secrets
 
+List the repository's configured GitHub secrets:
+
+```sh
 gh secret list --repo "https://github.com/AhensArch/Terraform-module"
-
----
-
+```
