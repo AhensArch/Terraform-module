@@ -39,6 +39,12 @@ gh auth login
 
 ## First-time setup
 
+Run through CLI 
+
+```sh
+gh secret set ARM_CLIENT_SECRET --body "<secret>" --repo "$GITHUB_REPO"
+```
+
 Run the setup script and save its output to a log:
 
 ```sh
@@ -50,5 +56,5 @@ source first-setup.sh 2>&1 | tee first-setup.log
 List the repository's configured GitHub secrets:
 
 ```sh
-gh secret list --repo "https://github.com/AhensArch/Terraform-module"
+gh secret list --repo $GITHUB_REPO
 ```
