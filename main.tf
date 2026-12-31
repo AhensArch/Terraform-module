@@ -1,22 +1,3 @@
-terraform {
-  required_version = ">= 1.9.0"
-
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 4.0"
-    }
-  }
-
-  backend "azurerm" {}
-}
-
-provider "azurerm" {
-  features {}
-  #resource_provider_registrations = "none"
-}
-
-
 # Reference the pre-created Pluralsight Sandbox Resource Group
 data "azurerm_resource_group" "sandbox" {
   name = var.sandbox_resource_group_name

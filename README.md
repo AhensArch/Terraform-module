@@ -82,3 +82,21 @@ Scans vuln, secrets and misconfiguration
 ```sh
 trivy fs --scanners vuln,secret,misconfig --skip-dirs "**/.terraform" --skip-files "**/*.log" .
 ```
+
+---
+---
+
+## To check from terminal
+
+# 1. Initialize modules and connect to remote state
+```sh
+terraform init -reconfigure -backend-config=backend.hcl
+```
+# 2. Validate syntax and resource IDs
+```sh
+terraform validate
+```
+# 3. Preview infrastructure changes against remote state
+```sh
+terraform plan -var-file="environments/dev.tfvars" -out=tfplan
+```

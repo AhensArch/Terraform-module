@@ -12,4 +12,4 @@ aks_node_count           = 1
 aks_vm_size              = "Standard_B2s"
 db_sku_name              = "B_Standard_B2ms"
 storage_replication_type = "LRS"
-allowed_ip_ranges        = "217.165.13.210"
+allowed_ip_ranges        = ["217.165.13.210"]
