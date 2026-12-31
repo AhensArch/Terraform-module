@@ -65,3 +65,20 @@ gh secret list --repo $GITHUB_REPO
 terraform fmt -recursive
 terraform fmt -check -recursive
 ```
+
+## trivy scan - for Infrastructure-as-Code (IaC) security misconfigurations 
+scans misconfiguration only
+```sh
+trivy config --skip-dirs "**/.terraform" .
+```
+
+## Clear Trivy's Local Cache - (If Output Looks Stale)
+```sh
+trivy clean --all
+```
+
+## Clear Trivy's Local Cache - (If Output Looks Stale)
+Scans vuln, secrets and misconfiguration
+```sh
+trivy fs --scanners vuln,secret,misconfig --skip-dirs "**/.terraform" --skip-files "**/*.log" .
+```

@@ -1,5 +1,5 @@
 prefix                   = "fs-dev"
-location                 = "eastus"
+location                 = "southcentralus"
 unique_suffix            = "2026dev"
 vnet_cidr                = "10.10.0.0/16"
 appgw_subnet_cidr        = "10.10.0.0/24"
@@ -10,5 +10,5 @@ appsvc_sku_name          = "B1"
 appgw_capacity           = 1
 aks_node_count           = 1
 aks_vm_size              = "Standard_B2s"
-db_sku_name              = "B_Standard_B1ms"
+db_sku_name              = "B_Standard_B2ms"
 storage_replication_type = "LRS"

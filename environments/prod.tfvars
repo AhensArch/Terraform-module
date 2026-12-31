@@ -1,5 +1,5 @@
 prefix                   = "fs-prod"
-location                 = "eastus"
+location                 = "southcentralus"
 unique_suffix            = "2026prd"
 vnet_cidr                = "10.20.0.0/16"
 appgw_subnet_cidr        = "10.20.0.0/24"
@@ -9,6 +9,6 @@ db_subnet_cidr           = "10.20.8.0/24"
 appsvc_sku_name          = "S1"
 appgw_capacity           = 1
 aks_node_count           = 2
-aks_vm_size              = "Standard_D2s_v5"
-db_sku_name              = "GP_Standard_D2s_v3"
+aks_vm_size              = "Standard D2s_v3"
+db_sku_name              = "Standard_D2ads_v5"
 storage_replication_type = "LRS"

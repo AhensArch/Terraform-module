@@ -4,3 +4,4 @@ variable "prefix" { type = string }
 variable "subnet_id" { type = string }
 variable "node_count" { type = number }
 variable "vm_size" { type = string }
+variable "authorized_ip_ranges" { type = list(string) }
