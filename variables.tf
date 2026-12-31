@@ -17,3 +17,19 @@ variable "db_admin_password" {
   type      = string
   sensitive = true
 }
+variable "allowed_ip_ranges" {
+  type        = list(string)
+  default     = []
+  description = "List of allowed public IP ranges"
+}
+
+variable "allowed_subnet_ids" {
+  type        = list(string)
+  default     = []
+  description = "List of allowed subnet IDs"
+}
+variable "authorized_ip_ranges" {
+  type        = list(string)
+  default     = []
+  description = "List of authorized public IP ranges"
+}

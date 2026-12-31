@@ -13,8 +13,9 @@ terraform {
 
 provider "azurerm" {
   features {}
-  resource_provider_registrations = "none"
+  #resource_provider_registrations = "none"
 }
+
 
 # Reference the pre-created Pluralsight Sandbox Resource Group
 data "azurerm_resource_group" "sandbox" {
@@ -54,6 +55,9 @@ module "storage" {
   prefix              = var.prefix
   unique_suffix       = var.unique_suffix
   replication_type    = var.storage_replication_type
+  allowed_ip_ranges   = [] # Replace with your CIDR blocks, or use []
+  allowed_subnet_ids  = [] # Replace with subnet IDs, or use []
+
 }
 
 module "app_service" {
@@ -79,11 +83,13 @@ module "app_gateway" {
 }
 
 module "aks" {
-  source              = "./modules/aks"
-  resource_group_name = data.azurerm_resource_group.sandbox.name
-  location            = var.location
-  prefix              = var.prefix
-  subnet_id           = module.network.aks_subnet_id
-  node_count          = var.aks_node_count
-  vm_size             = var.aks_vm_size
+  source               = "./modules/aks"
+  resource_group_name  = data.azurerm_resource_group.sandbox.name
+  location             = var.location
+  prefix               = var.prefix
+  subnet_id            = module.network.aks_subnet_id
+  node_count           = var.aks_node_count
+  vm_size              = var.aks_vm_size
+  authorized_ip_ranges = [] # Replace with your CIDR blocks, or use []
+
 }
